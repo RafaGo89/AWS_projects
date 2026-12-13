@@ -8,34 +8,34 @@ terraform {
 }
 
 provider "aws" {
-    region = var.aws_region
+  region = var.aws_region
 }
 
 // Creating the S3 bucket
 resource "aws_s3_bucket" "my_bucket" {
-    bucket = var.bucket_name
-    tags = {
-        name = var.bucket_name,
-        environment = var.environment
-    }
+  bucket = var.bucket_name
+  tags = {
+    name        = var.bucket_name,
+    environment = var.environment
+  }
 }
 
 // Creating an resource to make the bucket completly private
 resource "aws_s3_bucket_public_access_block" "private_bucket_example" {
-  bucket = var.bucket_name
+  bucket = aws_s3_bucket.my_bucket.id
 
-  block_public_acls = true
-  block_public_policy = true
-  ignore_public_acls = true
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
   restrict_public_buckets = true
 }
 
 // Mapping of local extensions
 locals {
   mime_types = {
-    "txt" = "text/txt"
+    "txt"  = "text/plain"
     "html" = "text/html"
-    "png" = "image/png"
+    "png"  = "image/png"
   }
 }
 
@@ -44,8 +44,8 @@ resource "aws_s3_object" "uploads_example" {
   // Defining a for each loop to read every file in current_path/uploads/*
   for_each = fileset("${path.module}/uploads/", "**/*")
 
-  bucket = var.bucket_name
-  key = each.value
+  bucket = aws_s3_bucket.my_bucket.id
+  key    = each.value
   // Defining the path in the local computer where the files are stored
   source = "${path.module}/uploads/${each.value}"
   // filemd5 helps identifiyng current files and only uploading the modifies ones,
