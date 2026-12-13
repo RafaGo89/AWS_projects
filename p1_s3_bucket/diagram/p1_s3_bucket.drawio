@@ -4,10 +4,13 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#F4F7FB;" value="Terraform Amazon S3 Bucket" vertex="1">
+        <mxCell id="canvas-background" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0B1020;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="760" width="1200" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#FFFFFF;" value="Terraform Amazon S3 Bucket" vertex="1">
           <mxGeometry height="45" width="600" x="300" y="25" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#AAB4C3;" value="Infrastructure-as-Code deployment workflow" vertex="1">
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#CBD5E1;" value="Infrastructure-as-Code deployment workflow" vertex="1">
           <mxGeometry height="25" width="440" x="380" y="68" as="geometry" />
         </mxCell>
         <mxCell id="local-container" parent="1" style="rounded=1;dashed=1;dashPattern=10 6;fillColor=#111827;strokeColor=#4B5563;strokeWidth=2;" value="" vertex="1">
